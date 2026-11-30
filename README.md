@@ -96,27 +96,27 @@ The secure login and defended lab each allow five attempts per account per 60-se
 
 Normal secure login derives a candidate password hash for both known and unknown usernames after rate-limit admission, then returns the same generic invalid-credential response. This removes the large difference from skipping credential hashing for unknown accounts; it does not promise constant response time or prevent all account enumeration. Input rejection and throttled requests still avoid password work. The disposable regression test checks actual hash-call counts rather than flaky wall-clock thresholds. The intentionally vulnerable Attack Lab is unchanged.
 
-## Individual Contribution Summary Table
-
-Story points come from the [project board](https://github.com/users/QuinnRana/projects/1)'s Estimate field and count only items marked **Done** with the member as assignee. Commits and merged pull requests are listed as the evidence behind the board. Last updated 2026-11-18 (`codex/development` `caba9c6`); **the team must review and correct this table before submission.**
-
-| Member | GitHub | Story points Done | Done issues | In review (points) | Authored commits on `codex/development` | Merged PRs |
-|---|---|---|---|---|---|---|
-| Matthew | [@matthewgill3035-rgb](https://github.com/matthewgill3035-rgb) | 34 | #1, #5, #7, #8, #9, #11, #12 | 0 | 14 | 13 |
-| Quinn | [@QuinnRana](https://github.com/QuinnRana) | 0 | — | 0 | 16 | 11 |
-| David | [@DavidE2525](https://github.com/DavidE2525) | 0 | — | 0 | 4 | 3 |
-| *Unassigned* | — | 16 | #3, #4, #6, #10, #13 | — | — | — |
-| **Total** | | **50** | | **0** | **34** | **27** |
-
-**To fix before submission:**
-- #3, #4 and #6 (8 points) are Done but unassigned, so they count toward no one. Assign them to whoever did the work.
-- Quinn's merged work (for example PRs #20, #21, #23, #24, #28–#30, #40, #41) and David's (#17, #38, #39) is not yet linked to assigned board items. The team should decide which issues match that work (for example #10, rate limiting, whose code is merged) and who they are assigned to.
-- Recount the points after the remaining in-review items reach Done.
-
-Matthew's commits appear under the Git author name `mcgill24`. Authored commits come from `git log --no-merges --format='%an' origin/codex/development` and leave out merge commits; Quinn also made 31 merge commits: 16 merge other members' pull requests (13 of Matthew's, 3 of David's), 9 merge Quinn's own, and 6 are branch-integration merges. Merged PRs come from `gh pr list --state merged --author <member>` and include PRs into any branch, so a stacked PR (for example #32, #34) is counted alongside the PR it fed into.
-
 ## Completion update — November 18, 2026
 
 Quinn confirmed #1, #5, #7 and #13 complete in the project chat. #2 was closed as not planned and removed from the board. #11 is complete: the GitHub Actions `checks` job is now required on `main`, with up-to-date branches required; the existing pull-request and one-approval requirements remain. Done points are 50: 34 assigned to Matthew and 16 currently unassigned. These are board assignments, not a reassignment of authorship. Historical commit and PR counts above describe the earlier `caba9c6` snapshot. Final submission and professor access remain tracked in #14.
 
 Documentation review #12 is complete after fresh combined-source checks. Final release review and actual submission remain in #14.
+
+## Individual Contribution Summary Table
+
+Updated 2026-11-30 from the [project board](https://github.com/users/QuinnRana/projects/1) and `main` (`e996295`). **Status: a corrected split is proposed on [issue #14](https://github.com/QuinnRana/operation-secure-login/issues/14#issuecomment-7293327002) and is pending confirmation by all three members.** The board still shows the earlier assignments; it and this table will be updated together once the split is agreed.
+
+| Member | GitHub | Story points Done on the board now | Proposed fair split (pending #14) | Main work | Commits on `main` | Merged PRs |
+|---|---|---|---|---|---|---|
+| Matthew | [@matthewgill3035-rgb](https://github.com/matthewgill3035-rgb) | 34 (#1, #5, #7, #8, #9, #11, #12) | 21 | Defended lab, lab reset, sessions and logout, clickjacking headers, evidence records, report | 15 | 14 |
+| Quinn | [@QuinnRana](https://github.com/QuinnRana) | 16 (#3, #4, #6, #10, #13) | 26 | Original login and Attack Lab, input validation, database isolation, atomic lab reset, tests and CI, rate limiting, rehearsal, integration and final submission | 19 | 12 |
+| David | [@DavidE2525](https://github.com/DavidE2525) | 0 | 3 | Original project wiki, Windows security-header checks | 4 | 3 |
+| **Total** | | **50** | **50** | | **38** | **29** |
+
+The November 18 update above predates the board assigning #3, #4, #6, #10 and #13 to Quinn; the `caba9c6` counts it mentions have been replaced by the current `main` (`e996295`) counts in this table.
+
+Why the board overstates Matthew's share: points go to one assignee per task, and #1, #5 and #11 were assigned to Matthew after Quinn had built much of them (for example PR #20). The per-task evidence is in the #14 proposal.
+
+**AI assistance:** 13 of Matthew's 15 commits on `main` (all except `50a6a4a` and `696829e`) were written with Claude Code; each of those carries a `Co-Authored-By: Claude` line. Matthew chose and directed the work and approved each change.
+
+Method: commits are non-merge commits on `main` (`git log --no-merges --format='%an' origin/main`; Matthew's appear as `mcgill24`). Merged PRs are `gh pr list --state merged --author <member>` and include PRs into any branch. Quinn also made the merge commits that integrated everyone's pull requests.
